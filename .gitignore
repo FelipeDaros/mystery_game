@@ -1,0 +1,62 @@
+# ─── Credenciais e segredos ───────────────────────────────────────────────────
+scripts/service-account.json
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+**/key.properties
+**/*.keystore
+**/*.jks
+.env
+.env.*
+
+# ─── Flutter / Dart ───────────────────────────────────────────────────────────
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+doc/api/
+
+# ─── Android ─────────────────────────────────────────────────────────────────
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/captures/
+android/GeneratedPluginRegistrant.java
+android/app/build/
+
+# ─── iOS ─────────────────────────────────────────────────────────────────────
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/ephemeral/
+ios/Pods/
+ios/.symlinks/
+
+# ─── Plataformas não suportadas (desktop) ────────────────────────────────────
+linux/
+macos/
+windows/
+
+# ─── Node.js ─────────────────────────────────────────────────────────────────
+node_modules/
+scripts/node_modules/
+functions/node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ─── Firebase Functions (build) ───────────────────────────────────────────────
+functions/lib/
+
+# ─── Scripts: rascunhos gerados pela IA ──────────────────────────────────────
+scripts/drafts/
+
+# ─── IDE / Editor ────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ─── Claude Code ─────────────────────────────────────────────────────────────
+.claude/settings.local.json

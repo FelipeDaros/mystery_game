@@ -1,0 +1,32 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "functions": {
+    "source": "functions",
+    "codebase": "default"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "mystery-game-b2629",
+          "appId": "1:1009833447161:android:36517635d9069b9083dc28",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "mystery-game-b2629",
+          "configurations": {
+            "android": "1:1009833447161:android:36517635d9069b9083dc28",
+            "ios": "1:1009833447161:ios:b93a0e611ceeb8d683dc28",
+            "macos": "1:1009833447161:ios:b93a0e611ceeb8d683dc28",
+            "web": "1:1009833447161:web:afd637141972255a83dc28",
+            "windows": "1:1009833447161:web:75a8366105b5d93783dc28"
+          }
+        }
+      }
+    }
+  }
+}

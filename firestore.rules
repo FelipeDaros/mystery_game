@@ -1,0 +1,47 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Casos e conteúdo público — leitura livre, sem escrita pelo client
+    match /cases/{caseId} {
+      allow read: if true;
+      allow write: if false;
+
+      match /clues/{clueId} {
+        allow read: if true;
+        allow write: if false;
+      }
+
+      match /suspects/{suspectId} {
+        allow read: if true;
+        allow write: if false;
+      }
+    }
+
+    // Solução como hash SHA-256 — leitura liberada (hash não é reversível)
+    match /solutions/{caseId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Leaderboard — leitura pública, escrita apenas por Cloud Functions
+    match /leaderboards/{caseId}/scores/{scoreId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Progresso do jogador — apenas o próprio usuário autenticado
+    match /players/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      match /progress/{caseId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      match /events/{eventId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+  }
+}

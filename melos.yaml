@@ -1,0 +1,42 @@
+name: mystery_game
+
+packages:
+  - packages/**
+  - apps/**
+  - .
+
+command:
+  bootstrap:
+    hooks:
+      post: melos run build
+
+scripts:
+  build:
+    description: Roda build_runner em todos os packages
+    run: dart run build_runner build --delete-conflicting-outputs
+    packageFilters:
+      dependsOn: build_runner
+
+  test:
+    run: dart test
+    packageFilters:
+      flutter: false
+
+  test:flutter:
+    run: flutter test
+    packageFilters:
+      flutter: true
+
+  lint:
+    run: dart analyze .
+
+  generate:server:
+    description: Gera código Serverpod (endpoints + client)
+    run: serverpod generate
+    packageFilters:
+      dirExists: lib/src/endpoints
+
+  clean:
+    run: |
+      dart run build_runner clean
+      flutter clean
